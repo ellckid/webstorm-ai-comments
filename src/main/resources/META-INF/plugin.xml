@@ -1,0 +1,21 @@
+<idea-plugin>
+    <id>dev.aicomments.webstorm</id>
+    <name>AI Comments</name>
+    <version>0.1.1</version>
+    <vendor>AI Comments</vendor>
+    <description><![CDATA[Attach local AI review comments to any editor line or selection. Copy comments with source context as a prompt. Supports IdeaVim action mappings.]]></description>
+    <idea-version since-build="262" until-build="262.*"/>
+    <depends>com.intellij.modules.platform</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="AI Comments" anchor="right" factoryClass="dev.aicomments.CommentsToolWindow"/>
+    </extensions>
+    <projectListeners>
+        <listener class="dev.aicomments.EditorListener" topic="com.intellij.openapi.fileEditor.FileEditorManagerListener"/>
+    </projectListeners>
+    <actions>
+        <action id="AIComments.AddComment" class="dev.aicomments.AddCommentAction" text="Add AI Comment…" description="Comment on the current line or selection">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+        <action id="AIComments.CopyPrompt" class="dev.aicomments.CopyPromptAction" text="Copy AI Comments Prompt"/>
+    </actions>
+</idea-plugin>
